@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin>
+<name>HWPX-Importer</name>
+<type>edit</type>
+<author>AlbertC</author>
+<description>Import HWPX and convert it to EPUB XHTML and insert it into current book in Naver Series web novel format</description>
+<engine>python3.4</engine>
+<version>0.0.1</version>
+<autostart>true</autostart>
+<autoclose>false</autoclose>
+<oslist>osx,win,unx</oslist>
+</plugin>
