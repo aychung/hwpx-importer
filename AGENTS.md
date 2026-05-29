@@ -20,6 +20,7 @@ does not provide the intended stylesheet or rich HWPX conversion.
   point.
 - `plugin.xml`: Sigil plugin metadata.
 - `plugin.png`: Plugin icon asset.
+- `package_plugin.py`: Builds the installable plugin ZIP in `dist/`.
 - `README.md`: User-facing setup, usage, limitations, and status.
 
 ## Engineering Guidelines
@@ -85,5 +86,12 @@ HWPX-Importer/
   plugin.png
 ```
 
-Add documentation files to a source or release archive only if they do not
-interfere with Sigil plugin loading.
+Use the packaging script to create the archive:
+
+```bash
+python3 package_plugin.py
+```
+
+Re-run with `--force` to replace an existing archive. Add documentation files
+to a source or release archive only if they do not interfere with Sigil plugin
+loading.

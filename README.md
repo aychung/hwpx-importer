@@ -51,16 +51,21 @@ HWPX-Importer/
   plugin.png
 ```
 
-For example, stage the files and package them from this repository:
+From this repository, run:
 
 ```bash
-mkdir -p dist/HWPX-Importer
-cp plugin.py plugin.xml plugin.png dist/HWPX-Importer/
-(cd dist && zip -r ../HWPX-Importer_v0.0.1.zip HWPX-Importer)
+python3 package_plugin.py
 ```
 
-In Sigil, install `HWPX-Importer_v0.0.1.zip` using the plugin management
-interface, then open the EPUB that should receive imported content.
+The script writes `dist/HWPX-Importer_v0.0.1.zip`, using the plugin name and
+version from `plugin.xml`. To replace an existing archive, run:
+
+```bash
+python3 package_plugin.py --force
+```
+
+In Sigil, install the generated ZIP using the plugin management interface, then
+open the EPUB that should receive imported content.
 
 ## Usage
 
@@ -90,6 +95,7 @@ text extraction before testing insertion into an EPUB.
 | `plugin.py` | Sigil entry point and HWPX-to-XHTML conversion logic. |
 | `plugin.xml` | Sigil plugin manifest. |
 | `plugin.png` | Plugin icon. |
+| `package_plugin.py` | Builds the installable Sigil plugin ZIP in `dist/`. |
 
 ## Development Direction
 

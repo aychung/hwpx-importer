@@ -8,8 +8,8 @@ Imports a .hwpx file into the current EPUB as XHTML.
 
 Scope:
 - Extracts text from Contents/section*.xml
-- Converts paragraphs to <p>
-- Converts line breaks to <br/>
+- Converts text paragraphs to <p class="text">
+- Converts empty paragraphs and line breaks to <br/>
 - Adds one XHTML file to Sigil
 - Inserts that file at the end of the EPUB spine
 
@@ -145,7 +145,7 @@ def convert_hwpx_to_body_html(hwpx_path):
             paragraphs.extend(extract_paragraphs_from_section(xml_bytes))
 
     if not paragraphs:
-        body_html = "<p></p>"
+        body_html = render_text_block("")
     else:
         body_html = "\n".join(paragraphs)
 
@@ -211,14 +211,21 @@ def extract_paragraphs_from_section(xml_bytes):
     for p in iter_local(root, "p"):
         parts = []
         collect_inline_text(p, parts)
-        paragraph_html = "".join(parts).strip()
-
-        if paragraph_html:
-            paragraphs.append(f"<p>{paragraph_html}</p>")
-        else:
-            paragraphs.append("<p></p>")
+        paragraph_html = "".join(parts)
+        paragraphs.append(render_text_block(paragraph_html))
 
     return paragraphs
+
+
+def render_text_block(inline_html):
+    """
+    Applies the same tag conversion rule used by the JS text converter:
+    empty lines become <br/>, non-empty lines become <p class="text">.
+    """
+    if not inline_html:
+        return "<br/>"
+
+    return f'<p class="text">\n{inline_html}\n</p>'
 
 
 def collect_inline_text(elem, parts):
@@ -253,8 +260,8 @@ def collect_inline_text(elem, parts):
     for child in list(elem):
         collect_inline_text(child, parts)
 
-        # Preserve child tail text if present.
-        if child.tail:
+        # Preserve meaningful child tail text, but ignore XML formatting whitespace.
+        if child.tail and child.tail.strip():
             parts.append(html.escape(child.tail))
 
 
